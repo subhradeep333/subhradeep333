@@ -5,7 +5,7 @@
 
       .bg-card { fill: #070b14; stroke: #1d2842; stroke-width: 1.5; rx: 16px; }
       .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', ui-monospace, monospace; }
-      
+
       /* Orbital ring continuous rotation */
       .spin-cw {
         transform-box: fill-box;
@@ -38,58 +38,41 @@
       }
 
       /* Halo breathing animation */
-      .halo-java {
-        animation: breatheJava 6s ease-in-out infinite;
-      }
-      .halo-java-delay {
-        animation: breatheJava 6s ease-in-out 1.5s infinite;
-      }
-      .halo-html {
-        animation: breatheHtml 6s ease-in-out 3s infinite;
-      }
-      .halo-js {
-        animation: breatheJs 6s ease-in-out 4.5s infinite;
-      }
-
-      @keyframes breatheJava {
-        0%, 100% { opacity: 0.18; transform: scale(1); }
-        50% { opacity: 0.32; transform: scale(1.06); }
-      }
-      @keyframes breatheHtml {
-        0%, 100% { opacity: 0.20; transform: scale(1); }
-        50% { opacity: 0.35; transform: scale(1.07); }
-      }
-      @keyframes breatheJs {
-        0%, 100% { opacity: 0.18; transform: scale(1); }
-        50% { opacity: 0.33; transform: scale(1.06); }
-      }
-
       .halo-node {
         transform-box: fill-box;
         transform-origin: center;
       }
+      .halo-node-0 { animation: breatheHalo 6s ease-in-out 0s infinite; }
+      .halo-node-1 { animation: breatheHalo 6s ease-in-out 1.5s infinite; }
+      .halo-node-2 { animation: breatheHalo 6s ease-in-out 3s infinite; }
+      .halo-node-3 { animation: breatheHalo 6s ease-in-out 4.5s infinite; }
+
+      @keyframes breatheHalo {
+        0%, 100% { opacity: 0.18; transform: scale(1); }
+        50% { opacity: 0.34; transform: scale(1.06); }
+      }
     </style>
 
     <!-- Radial Glow Gradients -->
-    <radialGradient id="glow-hero" cx="50%" cy="50%" r="50%">
+    <radialGradient id="glow-node-0" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#d9822b" stop-opacity="0.45" />
-      <stop offset="60%" stop-color="#d9822b" stop-opacity="0.15" />
+      <stop offset="60%" stop-color="#d9822b" stop-opacity="0.14" />
       <stop offset="100%" stop-color="#d9822b" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="glow-java" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#d9822b" stop-opacity="0.40" />
-      <stop offset="60%" stop-color="#d9822b" stop-opacity="0.12" />
+    <radialGradient id="glow-node-1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4b8bbe" stop-opacity="0.45" />
+      <stop offset="60%" stop-color="#4b8bbe" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#4b8bbe" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-node-2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d9822b" stop-opacity="0.45" />
+      <stop offset="60%" stop-color="#d9822b" stop-opacity="0.14" />
       <stop offset="100%" stop-color="#d9822b" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="glow-html" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#e34c26" stop-opacity="0.42" />
+    <radialGradient id="glow-node-3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e34c26" stop-opacity="0.45" />
       <stop offset="60%" stop-color="#e34c26" stop-opacity="0.14" />
       <stop offset="100%" stop-color="#e34c26" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="glow-js" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#f1e05a" stop-opacity="0.40" />
-      <stop offset="60%" stop-color="#f1e05a" stop-opacity="0.12" />
-      <stop offset="100%" stop-color="#f1e05a" stop-opacity="0" />
     </radialGradient>
   </defs>
 
@@ -117,29 +100,25 @@
 
   <!-- Constellation Curved Paths (Hero: 380, 205) -->
   <g>
-    <!-- Path to Node 02 (150, 205) -->
     <path d="M 380 205 Q 265 170 150 205" fill="none" stroke="#5b73a3" stroke-width="1.5" class="pulse-path" opacity="0.5" />
-    <!-- Path to Node 03 (660, 150) -->
     <path d="M 380 205 Q 520 135 660 150" fill="none" stroke="#5b73a3" stroke-width="1.5" class="pulse-path" opacity="0.5" />
-    <!-- Path to Node 04 (600, 290) -->
     <path d="M 380 205 Q 490 280 600 290" fill="none" stroke="#5b73a3" stroke-width="1.5" class="pulse-path" opacity="0.5" />
-    <!-- Inter-satellite Auxiliary Arc -->
     <path d="M 660 150 Q 685 220 600 290" fill="none" stroke="#2b3a55" stroke-width="1" stroke-dasharray="2, 6" opacity="0.35" />
   </g>
 
   <!-- ==================== NODE 01: HERO (Java) ==================== -->
   <g>
     <!-- Halo Radial Glow -->
-    <circle cx="380" cy="205" r="50" fill="url(#glow-hero)" class="halo-node halo-java" />
-    
-    <!-- Rotating Dashed Orbital Ring (CW) -->
+    <circle cx="380" cy="205" r="50" fill="url(#glow-node-0)" class="halo-node halo-node-0" />
+
+    <!-- Rotating Dashed Orbital Ring -->
     <g class="spin-cw">
       <circle cx="380" cy="205" r="44" fill="none" stroke="rgba(217, 130, 43, 0.55)" stroke-width="1.5" stroke-dasharray="5, 6" />
     </g>
 
     <!-- Core Circle -->
     <circle cx="380" cy="205" r="32" fill="#0d1424" stroke="#d9822b" stroke-width="2" />
-    
+
     <!-- Center Icon: Stylized Java Coffee Cup / Glyph -->
     <g transform="translate(367, 192)">
       <path d="M4 17C9 17 17 17 20 17C21.5 17 22.5 16 22 14.5L20 8H4L2 14.5C1.5 16 2.5 17 4 17Z" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linejoin="round" />
@@ -153,67 +132,67 @@
     <text x="380" y="287" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#d9822b">Java · ★ 9</text>
   </g>
 
-  <!-- ==================== NODE 02: SATELLITE (Java) ==================== -->
+  <!-- ==================== NODE 02: SAT-LEFT (Python) ==================== -->
   <g>
     <!-- Halo Radial Glow -->
-    <circle cx="150" cy="205" r="36" fill="url(#glow-java)" class="halo-node halo-java-delay" />
-    
-    <!-- Rotating Dashed Orbital Ring (CCW) -->
+    <circle cx="150" cy="205" r="36" fill="url(#glow-node-1)" class="halo-node halo-node-1" />
+
+    <!-- Rotating Dashed Orbital Ring -->
     <g class="spin-ccw">
-      <circle cx="150" cy="205" r="30" fill="none" stroke="rgba(217, 130, 43, 0.50)" stroke-width="1.5" stroke-dasharray="4, 5" />
+      <circle cx="150" cy="205" r="30" fill="none" stroke="rgba(75, 139, 190, 0.5)" stroke-width="1.5" stroke-dasharray="4, 5" />
     </g>
 
     <!-- Core Circle -->
-    <circle cx="150" cy="205" r="21" fill="#0d1424" stroke="#d9822b" stroke-width="1.5" />
-    
-    <!-- Center Glyph: "J" -->
-    <text x="150" y="212" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#d9822b">J</text>
+    <circle cx="150" cy="205" r="21" fill="#0d1424" stroke="#4b8bbe" stroke-width="1.5" />
+
+    <!-- Center Glyph: "PY" -->
+    <text x="150" y="210" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#4b8bbe">PY</text>
 
     <!-- Labels -->
-    <text x="150" y="252" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#f1f5f9">LibraryManagement...</text>
-    <text x="150" y="269" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#8b9ec2">Java · ★ 0</text>
+    <text x="150" y="252" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#f1f5f9">Autonomous-User-R...</text>
+    <text x="150" y="269" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#8b9ec2">Python · ★ 0</text>
   </g>
 
-  <!-- ==================== NODE 03: SATELLITE (HTML) ==================== -->
+  <!-- ==================== NODE 03: SAT-TOP-RIGHT (Java) ==================== -->
   <g>
     <!-- Halo Radial Glow -->
-    <circle cx="660" cy="150" r="38" fill="url(#glow-html)" class="halo-node halo-html" />
-    
-    <!-- Rotating Dashed Orbital Ring (CW) -->
+    <circle cx="660" cy="150" r="38" fill="url(#glow-node-2)" class="halo-node halo-node-2" />
+
+    <!-- Rotating Dashed Orbital Ring -->
     <g class="spin-cw">
-      <circle cx="660" cy="150" r="31" fill="none" stroke="rgba(227, 76, 38, 0.55)" stroke-width="1.5" stroke-dasharray="4, 5" />
+      <circle cx="660" cy="150" r="31" fill="none" stroke="rgba(217, 130, 43, 0.55)" stroke-width="1.5" stroke-dasharray="4, 5" />
     </g>
 
     <!-- Core Circle -->
-    <circle cx="660" cy="150" r="22" fill="#0d1424" stroke="#e34c26" stroke-width="1.5" />
-    
-    <!-- Center Glyph: "< >" -->
-    <text x="660" y="156" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#e34c26">&lt;&gt;</text>
+    <circle cx="660" cy="150" r="22" fill="#0d1424" stroke="#d9822b" stroke-width="1.5" />
+
+    <!-- Center Glyph: "J" -->
+    <text x="660" y="155" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#d9822b">J</text>
 
     <!-- Labels -->
-    <text x="660" y="198" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#f1f5f9">Metasphere-2026</text>
-    <text x="660" y="215" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#e34c26">HTML · ★ 1</text>
+    <text x="660" y="198" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#f1f5f9">LibraryManagementSy...</text>
+    <text x="660" y="215" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#8b9ec2">Java · ★ 0</text>
   </g>
 
-  <!-- ==================== NODE 04: SATELLITE (JavaScript) ==================== -->
+  <!-- ==================== NODE 04: SAT-BOTTOM-RIGHT (HTML) ==================== -->
   <g>
     <!-- Halo Radial Glow -->
-    <circle cx="600" cy="290" r="38" fill="url(#glow-js)" class="halo-node halo-js" />
-    
-    <!-- Rotating Dashed Orbital Ring (CCW) -->
+    <circle cx="600" cy="290" r="38" fill="url(#glow-node-3)" class="halo-node halo-node-3" />
+
+    <!-- Rotating Dashed Orbital Ring -->
     <g class="spin-ccw">
-      <circle cx="600" cy="290" r="31" fill="none" stroke="rgba(241, 224, 90, 0.55)" stroke-width="1.5" stroke-dasharray="4, 5" />
+      <circle cx="600" cy="290" r="31" fill="none" stroke="rgba(227, 76, 38, 0.55)" stroke-width="1.5" stroke-dasharray="4, 5" />
     </g>
 
     <!-- Core Circle -->
-    <circle cx="600" cy="290" r="22" fill="#0d1424" stroke="#f1e05a" stroke-width="1.5" />
-    
-    <!-- Center Glyph: "JS" -->
-    <text x="600" y="296" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#f1e05a">JS</text>
+    <circle cx="600" cy="290" r="22" fill="#0d1424" stroke="#e34c26" stroke-width="1.5" />
+
+    <!-- Center Glyph: "&lt;&gt;" -->
+    <text x="600" y="294" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#e34c26">&lt;&gt;</text>
 
     <!-- Labels -->
-    <text x="600" y="338" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#f1f5f9">ecommerce-website</text>
-    <text x="600" y="354" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#f1e05a">JavaScript · ★ 1</text>
+    <text x="600" y="338" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#f1f5f9">Metasphere-2026</text>
+    <text x="600" y="354" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#e34c26">HTML · ★ 1</text>
   </g>
 
   <!-- Footer Watermark -->

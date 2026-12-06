@@ -24,7 +24,11 @@
     "commandTypingMsPerChar": 55,
     "asciiColumnDelayMs": 22,
     "asciiRowStaggerMs": 12,
-    "microScrambleGlyphs": [".", "-", "+"],
+    "microScrambleGlyphs": [
+      ".",
+      "-",
+      "+"
+    ],
     "showBlockCursor": true,
     "cursorColor": "#58a6ff",
     "postTypeMotion": "sine-wave-shimmer",
@@ -35,7 +39,7 @@
     {
       "index": "01",
       "name": "Zero-to-Hero-in-Java",
-      "description": "A concise Java repository covering core fundamentals",
+      "description": "A concise Java repository covering core concepts, OOP principles, and practical coding exercises.",
       "language": "Java",
       "languageColor": "#d9822b",
       "stars": 9,
@@ -44,6 +48,16 @@
     },
     {
       "index": "02",
+      "name": "Autonomous-User-Responsive-Robotic-Assistant",
+      "description": "Public work in motion.",
+      "language": "Python",
+      "languageColor": "#4b8bbe",
+      "stars": 0,
+      "date": "Nov 2026",
+      "isHero": false
+    },
+    {
+      "index": "03",
       "name": "LibraryManagementSystem",
       "description": "Public work in motion.",
       "language": "Java",
@@ -53,7 +67,7 @@
       "isHero": false
     },
     {
-      "index": "03",
+      "index": "04",
       "name": "Metasphere-2026",
       "description": "Metasphere 2026 conference website",
       "language": "HTML",
@@ -61,20 +75,18 @@
       "stars": 1,
       "date": "Nov 2026",
       "isHero": false
-    },
-    {
-      "index": "04",
-      "name": "ecommerce-website",
-      "description": "Public work in motion.",
-      "language": "JavaScript",
-      "languageColor": "#f1e05a",
-      "stars": 1,
-      "date": "Jun 2025",
-      "isHero": false
     }
   ],
   "links": [
-    { "label": "GitHub", "value": "@subhradeep333", "url": "https://github.com/subhradeep333" },
-    { "label": "Website", "value": "subradeepdev.in", "url": "https://www.subradeepdev.in/" }
+    {
+      "label": "GitHub",
+      "value": "@subhradeep333",
+      "url": "https://github.com/subhradeep333"
+    },
+    {
+      "label": "Website",
+      "value": "subradeepdev.in",
+      "url": "https://www.subradeepdev.in/"
+    }
   ]
 }
