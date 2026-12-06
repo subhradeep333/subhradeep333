@@ -35,22 +35,22 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Sync constellation SVG with live GitHub repos
+      - name: Sync constellation and launch sequence SVGs with live GitHub repos
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: node scripts/sync-constellation.mjs
 
-      - name: Commit and push updated constellation
+      - name: Commit and push updated SVGs
         run: |
-          if git diff --quiet assets/03-constellation-orbit.svg profile.config.json; then
-            echo "No constellation changes detected."
+          if git diff --quiet assets/03-constellation-orbit.svg assets/04-launch-sequence.svg profile.config.json; then
+            echo "No repository sync changes detected."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/03-constellation-orbit.svg profile.config.json
-          git commit -m "chore: sync project constellation with live GitHub repos [skip ci]"
+          git add assets/03-constellation-orbit.svg assets/04-launch-sequence.svg profile.config.json
+          git commit -m "chore: sync project constellation and launch sequence with live GitHub repos [skip ci]"
           git pull --rebase origin main
           git push origin main

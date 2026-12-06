@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const CONFIG_PATH = path.join(ROOT_DIR, 'profile.config.json');
-const OUTPUT_SVG_PATH = path.join(ROOT_DIR, 'assets', '03-constellation-orbit.svg');
+const OUTPUT_CONSTELLATION_PATH = path.join(ROOT_DIR, 'assets', '03-constellation-orbit.svg');
+const OUTPUT_LAUNCH_PATH = path.join(ROOT_DIR, 'assets', '04-launch-sequence.svg');
 
 const LANGUAGE_STYLES = {
   Java: { color: '#d9822b', glyph: 'J', heroIcon: 'java-cup' },
@@ -532,6 +533,218 @@ ${nodeMarkup}
 `;
 }
 
+const LAUNCH_SLOTS = [
+  { cx: 135, align: 'top', haloRadius: 40, orbitRadius: 32, coreRadius: 23, coreStrokeWidth: 2, orbitClass: 'spin-cw', ringClass: 'ring-node-1', orbitDash: '5, 5', orbitAlpha: 0.7, haloOpacity: 0.25, glyphSize: 14, glyphY: 217, tickY2: 178 },
+  { cx: 325, align: 'bottom', haloRadius: 34, orbitRadius: 28, coreRadius: 20, coreStrokeWidth: 1.5, orbitClass: 'spin-ccw', ringClass: 'ring-node-2', orbitDash: '4, 4', orbitAlpha: 0.6, haloOpacity: 0.22, glyphSize: 13, glyphY: 216, tickY2: 252 },
+  { cx: 515, align: 'top', haloRadius: 34, orbitRadius: 28, coreRadius: 20, coreStrokeWidth: 1.5, orbitClass: 'spin-cw', ringClass: 'ring-node-3', orbitDash: '4, 4', orbitAlpha: 0.65, haloOpacity: 0.22, glyphSize: 11, glyphY: 215, tickY2: 180 },
+  { cx: 705, align: 'bottom', haloRadius: 34, orbitRadius: 28, coreRadius: 20, coreStrokeWidth: 1.5, orbitClass: 'spin-ccw', ringClass: 'ring-node-4', orbitDash: '4, 4', orbitAlpha: 0.65, haloOpacity: 0.22, glyphSize: 11, glyphY: 215, tickY2: 252 },
+];
+
+function renderLaunchSequenceSvg(repos) {
+  const nodes = repos.slice(0, LAUNCH_SLOTS.length).map((repo, index) => {
+    const slot = LAUNCH_SLOTS[index];
+    const style = getLanguageStyle(repo.language, repo.apiColor);
+    const num = String(index + 1).padStart(2, '0');
+    const dateStr = formatMonthYear(repo.pushedAt) || 'Active';
+    const label = escapeXml(truncateLabel(repo.name, 20));
+    const desc = escapeXml(truncateLabel((repo.description || 'Public work in motion.').replace(/\s+/g, ' ').trim(), 26));
+    const language = escapeXml(repo.language || 'Code');
+    const orbitStroke = hexToRgba(style.color, slot.orbitAlpha);
+    const glyph = escapeXml(style.glyph);
+
+    return {
+      repo,
+      slot,
+      style,
+      num,
+      dateStr,
+      label,
+      desc,
+      language,
+      orbitStroke,
+      glyph,
+      gradientId: `glow-launch-${index}`,
+    };
+  });
+
+  const gradientsMarkup = nodes
+    .map(
+      ({ gradientId, style }, index) => `    <radialGradient id="${gradientId}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${style.color}" stop-opacity="${index === 0 ? '0.45' : '0.40'}" />
+      <stop offset="60%" stop-color="${style.color}" stop-opacity="${index === 0 ? '0.15' : '0.12'}" />
+      <stop offset="100%" stop-color="${style.color}" stop-opacity="0" />
+    </radialGradient>`,
+    )
+    .join('\n');
+
+  const nodesMarkup = nodes
+    .map(({ slot, repo, style, num, dateStr, label, desc, language, orbitStroke, glyph, gradientId }, index) => {
+      const nodeVisual = `    <g>
+      <circle cx="${slot.cx}" cy="210" r="${slot.haloRadius}" fill="url(#${gradientId})" class="halo-node" opacity="${slot.haloOpacity}" />
+      <g class="${slot.orbitClass} ${slot.ringClass}">
+        <circle cx="${slot.cx}" cy="210" r="${slot.orbitRadius}" fill="none" stroke="${orbitStroke}" stroke-width="1.5" stroke-dasharray="${slot.orbitDash}" />
+      </g>
+      <circle cx="${slot.cx}" cy="210" r="${slot.coreRadius}" fill="#0d1424" stroke="${style.color}" stroke-width="${slot.coreStrokeWidth}" />
+      <text x="${slot.cx}" y="${slot.glyphY}" text-anchor="middle" class="mono" font-size="${slot.glyphSize}" font-weight="700" fill="${style.color}">${glyph}</text>
+    </g>`;
+
+      if (slot.align === 'top') {
+        return `
+  <!-- ==================== NODE ${num} (${language}) ==================== -->
+  <g>
+    <g>
+      <text x="${slot.cx}" y="98" text-anchor="middle" class="mono" font-size="10" font-weight="500" letter-spacing="0.05em" fill="#8b9ec2">${num} / ${escapeXml(dateStr)}</text>
+      <text x="${slot.cx}" y="118" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#f1f5f9">${label}</text>
+      <text x="${slot.cx}" y="136" text-anchor="middle" class="mono" font-size="11" font-weight="400" fill="#8b9ec2">${desc}</text>
+      <text x="${slot.cx}" y="154" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="${style.color}">${language} · ★ ${repo.stars}</text>
+      <line x1="${slot.cx}" y1="163" x2="${slot.cx}" y2="${slot.tickY2}" stroke="${style.color}" stroke-width="1" stroke-dasharray="2, 2" opacity="0.5" />
+    </g>
+${nodeVisual}
+  </g>`;
+      }
+
+      return `
+  <!-- ==================== NODE ${num} (${language}) ==================== -->
+  <g>
+${nodeVisual}
+    <g>
+      <line x1="${slot.cx}" y1="240" x2="${slot.cx}" y2="${slot.tickY2}" stroke="${style.color}" stroke-width="1" stroke-dasharray="2, 2" opacity="0.5" />
+      <text x="${slot.cx}" y="266" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#f1f5f9">${label}</text>
+      <text x="${slot.cx}" y="283" text-anchor="middle" class="mono" font-size="11" font-weight="400" fill="#8b9ec2">${desc}</text>
+      <text x="${slot.cx}" y="300" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="${style.color}">${language} · ★ ${repo.stars}</text>
+      <text x="${slot.cx}" y="320" text-anchor="middle" class="mono" font-size="10" font-weight="500" letter-spacing="0.05em" fill="#8b9ec2">${num} / ${escapeXml(dateStr)}</text>
+    </g>
+  </g>`;
+    })
+    .join('\n');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 390" width="100%" height="100%">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap');
+
+      .bg-card { fill: #070b14; stroke: #1d2842; stroke-width: 1.5; rx: 16px; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', ui-monospace, monospace; }
+
+      /* Orbital ring continuous rotation */
+      .spin-cw {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: rotateCW 6s linear infinite;
+      }
+      .spin-ccw {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: rotateCCW 6s linear infinite;
+      }
+
+      @keyframes rotateCW {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes rotateCCW {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(-360deg); }
+      }
+
+      /* Launch Track Signal Flow */
+      .launch-rail-progress {
+        stroke-dasharray: 8, 8;
+        animation: trackFlow 6s linear infinite;
+      }
+      @keyframes trackFlow {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: -64; }
+      }
+
+      /* Traveling light packet */
+      .traveling-packet {
+        animation: packetTravel 6s linear infinite;
+      }
+      @keyframes packetTravel {
+        0% { transform: translateX(60px); opacity: 0; }
+        5% { opacity: 1; }
+        95% { opacity: 1; }
+        100% { transform: translateX(780px); opacity: 0; }
+      }
+
+      /* Momentary ring brightening as packet passes */
+      .ring-node-1 { animation: brightenNode1 6s linear infinite; }
+      .ring-node-2 { animation: brightenNode2 6s linear infinite; }
+      .ring-node-3 { animation: brightenNode3 6s linear infinite; }
+      .ring-node-4 { animation: brightenNode4 6s linear infinite; }
+
+      @keyframes brightenNode1 {
+        0%, 6% { opacity: 0.55; stroke-width: 1.5; }
+        10%, 14% { opacity: 1; stroke-width: 2.2; }
+        18%, 100% { opacity: 0.55; stroke-width: 1.5; }
+      }
+      @keyframes brightenNode2 {
+        0%, 32% { opacity: 0.55; stroke-width: 1.5; }
+        36%, 40% { opacity: 1; stroke-width: 2.2; }
+        44%, 100% { opacity: 0.55; stroke-width: 1.5; }
+      }
+      @keyframes brightenNode3 {
+        0%, 58% { opacity: 0.55; stroke-width: 1.5; }
+        62%, 66% { opacity: 1; stroke-width: 2.2; }
+        70%, 100% { opacity: 0.55; stroke-width: 1.5; }
+      }
+      @keyframes brightenNode4 {
+        0%, 84% { opacity: 0.55; stroke-width: 1.5; }
+        88%, 92% { opacity: 1; stroke-width: 2.2; }
+        96%, 100% { opacity: 0.55; stroke-width: 1.5; }
+      }
+
+      .halo-node {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+    </style>
+
+    <!-- Radial Glow Gradients -->
+${gradientsMarkup}
+
+    <!-- Filter for traveling signal packet -->
+    <filter id="packet-glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Card Surface -->
+  <rect width="840" height="390" class="bg-card" />
+
+  <!-- Header Block -->
+  <g>
+    <text x="32" y="38" class="mono" font-size="11" font-weight="500" letter-spacing="0.16em" fill="#8b9ec2">PROJECT LAUNCH SEQUENCE</text>
+    <text x="32" y="66" class="mono" font-size="22" font-weight="600" letter-spacing="-0.01em" fill="#f1f5f9">Where the work went next</text>
+  </g>
+
+  <!-- Timeline Track (y = 210) -->
+  <g>
+    <line x1="60" y1="210" x2="780" y2="210" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+    <line x1="60" y1="210" x2="780" y2="210" stroke="#5b73a3" stroke-width="2" class="launch-rail-progress" opacity="0.6" />
+  </g>
+${nodesMarkup}
+
+  <!-- ==================== TRAVELING LIGHT PACKET ==================== -->
+  <g class="traveling-packet">
+    <circle cx="0" cy="210" r="5" fill="#ffffff" filter="url(#packet-glow)" />
+    <circle cx="0" cy="210" r="12" fill="#5b73a3" opacity="0.3" filter="url(#packet-glow)" />
+  </g>
+
+  <!-- Footer Block -->
+  <g>
+    <line x1="32" y1="348" x2="808" y2="348" stroke="#1e2b45" stroke-width="1" stroke-dasharray="1, 12" stroke-linecap="round" />
+    <text x="32" y="370" class="mono" font-size="11" font-weight="400" letter-spacing="0.02em" fill="#8b9ec2">${nodes.length} featured repositories · follow the line from first signal to latest motion</text>
+  </g>
+</svg>
+`;
+}
+
 async function main() {
   const dryRun = process.argv.includes('--dry-run');
   const configRaw = await fs.readFile(CONFIG_PATH, 'utf8');
@@ -541,7 +754,8 @@ async function main() {
   const token = process.env.GITHUB_TOKEN || '';
 
   const repos = await selectConstellationRepos(username, token);
-  const svg = renderConstellationSvg(repos);
+  const constellationSvg = renderConstellationSvg(repos);
+  const launchSequenceSvg = renderLaunchSequenceSvg(repos);
 
   config.featuredRepositories = repos.map((repo, index) => ({
     index: String(index + 1).padStart(2, '0'),
@@ -564,9 +778,12 @@ async function main() {
     return;
   }
 
-  await fs.writeFile(OUTPUT_SVG_PATH, svg, 'utf8');
+  await fs.writeFile(OUTPUT_CONSTELLATION_PATH, constellationSvg, 'utf8');
+  await fs.writeFile(OUTPUT_LAUNCH_PATH, launchSequenceSvg, 'utf8');
   await fs.writeFile(CONFIG_PATH, `${JSON.stringify(config, null, 2)}\n`, 'utf8');
-  console.log(`Updated ${path.relative(ROOT_DIR, OUTPUT_SVG_PATH)} and ${path.relative(ROOT_DIR, CONFIG_PATH)}`);
+  console.log(
+    `Updated ${path.relative(ROOT_DIR, OUTPUT_CONSTELLATION_PATH)}, ${path.relative(ROOT_DIR, OUTPUT_LAUNCH_PATH)}, and ${path.relative(ROOT_DIR, CONFIG_PATH)}`,
+  );
 }
 
 main().catch((err) => {
