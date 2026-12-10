@@ -88,19 +88,19 @@
       <stop offset="100%" stop-color="#d9822b" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="glow-launch-1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f1e05a" stop-opacity="0.40" />
+      <stop offset="60%" stop-color="#f1e05a" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#f1e05a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-launch-2" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#4b8bbe" stop-opacity="0.40" />
       <stop offset="60%" stop-color="#4b8bbe" stop-opacity="0.12" />
       <stop offset="100%" stop-color="#4b8bbe" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="glow-launch-2" cx="50%" cy="50%" r="50%">
+    <radialGradient id="glow-launch-3" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#d9822b" stop-opacity="0.40" />
       <stop offset="60%" stop-color="#d9822b" stop-opacity="0.12" />
       <stop offset="100%" stop-color="#d9822b" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="glow-launch-3" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#3178c6" stop-opacity="0.40" />
-      <stop offset="60%" stop-color="#3178c6" stop-opacity="0.12" />
-      <stop offset="100%" stop-color="#3178c6" stop-opacity="0" />
     </radialGradient>
 
     <!-- Filter for traveling signal packet -->
@@ -147,60 +147,60 @@
     </g>
   </g>
 
-  <!-- ==================== NODE 02 (Python) ==================== -->
+  <!-- ==================== NODE 02 (JavaScript) ==================== -->
   <g>
     <g>
       <circle cx="325" cy="210" r="34" fill="url(#glow-launch-1)" class="halo-node" opacity="0.22" />
       <g class="spin-ccw ring-node-2">
-        <circle cx="325" cy="210" r="28" fill="none" stroke="rgba(75, 139, 190, 0.6)" stroke-width="1.5" stroke-dasharray="4, 4" />
+        <circle cx="325" cy="210" r="28" fill="none" stroke="rgba(241, 224, 90, 0.6)" stroke-width="1.5" stroke-dasharray="4, 4" />
       </g>
-      <circle cx="325" cy="210" r="20" fill="#0d1424" stroke="#4b8bbe" stroke-width="1.5" />
-      <text x="325" y="216" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#4b8bbe">PY</text>
+      <circle cx="325" cy="210" r="20" fill="#0d1424" stroke="#f1e05a" stroke-width="1.5" />
+      <text x="325" y="216" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#f1e05a">JS</text>
     </g>
     <g>
-      <line x1="325" y1="240" x2="325" y2="252" stroke="#4b8bbe" stroke-width="1" stroke-dasharray="2, 2" opacity="0.5" />
-      <text x="325" y="266" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#f1f5f9">Autonomous-User-R...</text>
+      <line x1="325" y1="240" x2="325" y2="252" stroke="#f1e05a" stroke-width="1" stroke-dasharray="2, 2" opacity="0.5" />
+      <text x="325" y="266" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#f1f5f9">ecommerce-website</text>
       <text x="325" y="283" text-anchor="middle" class="mono" font-size="11" font-weight="400" fill="#8b9ec2">Public work in motion.</text>
-      <text x="325" y="300" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#4b8bbe">Python · ★ 0</text>
-      <text x="325" y="320" text-anchor="middle" class="mono" font-size="10" font-weight="500" letter-spacing="0.05em" fill="#8b9ec2">02 / Nov 2026</text>
+      <text x="325" y="300" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#f1e05a">JavaScript · ★ 1</text>
+      <text x="325" y="320" text-anchor="middle" class="mono" font-size="10" font-weight="500" letter-spacing="0.05em" fill="#8b9ec2">02 / Jun 2025</text>
     </g>
   </g>
 
-  <!-- ==================== NODE 03 (Java) ==================== -->
+  <!-- ==================== NODE 03 (Python) ==================== -->
   <g>
     <g>
-      <text x="515" y="98" text-anchor="middle" class="mono" font-size="10" font-weight="500" letter-spacing="0.05em" fill="#8b9ec2">03 / Feb 2026</text>
-      <text x="515" y="118" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#f1f5f9">LibraryManagement...</text>
+      <text x="515" y="98" text-anchor="middle" class="mono" font-size="10" font-weight="500" letter-spacing="0.05em" fill="#8b9ec2">03 / Nov 2026</text>
+      <text x="515" y="118" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#f1f5f9">Autonomous-User-R...</text>
       <text x="515" y="136" text-anchor="middle" class="mono" font-size="11" font-weight="400" fill="#8b9ec2">Public work in motion.</text>
-      <text x="515" y="154" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#d9822b">Java · ★ 0</text>
-      <line x1="515" y1="163" x2="515" y2="180" stroke="#d9822b" stroke-width="1" stroke-dasharray="2, 2" opacity="0.5" />
+      <text x="515" y="154" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#4b8bbe">Python · ★ 0</text>
+      <line x1="515" y1="163" x2="515" y2="180" stroke="#4b8bbe" stroke-width="1" stroke-dasharray="2, 2" opacity="0.5" />
     </g>
     <g>
       <circle cx="515" cy="210" r="34" fill="url(#glow-launch-2)" class="halo-node" opacity="0.22" />
       <g class="spin-cw ring-node-3">
-        <circle cx="515" cy="210" r="28" fill="none" stroke="rgba(217, 130, 43, 0.65)" stroke-width="1.5" stroke-dasharray="4, 4" />
+        <circle cx="515" cy="210" r="28" fill="none" stroke="rgba(75, 139, 190, 0.65)" stroke-width="1.5" stroke-dasharray="4, 4" />
       </g>
-      <circle cx="515" cy="210" r="20" fill="#0d1424" stroke="#d9822b" stroke-width="1.5" />
-      <text x="515" y="215" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#d9822b">J</text>
+      <circle cx="515" cy="210" r="20" fill="#0d1424" stroke="#4b8bbe" stroke-width="1.5" />
+      <text x="515" y="215" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#4b8bbe">PY</text>
     </g>
   </g>
 
-  <!-- ==================== NODE 04 (TypeScript) ==================== -->
+  <!-- ==================== NODE 04 (Java) ==================== -->
   <g>
     <g>
       <circle cx="705" cy="210" r="34" fill="url(#glow-launch-3)" class="halo-node" opacity="0.22" />
       <g class="spin-ccw ring-node-4">
-        <circle cx="705" cy="210" r="28" fill="none" stroke="rgba(49, 120, 198, 0.65)" stroke-width="1.5" stroke-dasharray="4, 4" />
+        <circle cx="705" cy="210" r="28" fill="none" stroke="rgba(217, 130, 43, 0.65)" stroke-width="1.5" stroke-dasharray="4, 4" />
       </g>
-      <circle cx="705" cy="210" r="20" fill="#0d1424" stroke="#3178c6" stroke-width="1.5" />
-      <text x="705" y="215" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#3178c6">TS</text>
+      <circle cx="705" cy="210" r="20" fill="#0d1424" stroke="#d9822b" stroke-width="1.5" />
+      <text x="705" y="215" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#d9822b">J</text>
     </g>
     <g>
-      <line x1="705" y1="240" x2="705" y2="252" stroke="#3178c6" stroke-width="1" stroke-dasharray="2, 2" opacity="0.5" />
-      <text x="705" y="266" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#f1f5f9">Metasphere-2026</text>
-      <text x="705" y="283" text-anchor="middle" class="mono" font-size="11" font-weight="400" fill="#8b9ec2">Metasphere 2026 confere...</text>
-      <text x="705" y="300" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#3178c6">TypeScript · ★ 1</text>
-      <text x="705" y="320" text-anchor="middle" class="mono" font-size="10" font-weight="500" letter-spacing="0.05em" fill="#8b9ec2">04 / Dec 2026</text>
+      <line x1="705" y1="240" x2="705" y2="252" stroke="#d9822b" stroke-width="1" stroke-dasharray="2, 2" opacity="0.5" />
+      <text x="705" y="266" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#f1f5f9">LibraryManagement...</text>
+      <text x="705" y="283" text-anchor="middle" class="mono" font-size="11" font-weight="400" fill="#8b9ec2">Public work in motion.</text>
+      <text x="705" y="300" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#d9822b">Java · ★ 0</text>
+      <text x="705" y="320" text-anchor="middle" class="mono" font-size="10" font-weight="500" letter-spacing="0.05em" fill="#8b9ec2">04 / Feb 2026</text>
     </g>
   </g>
 

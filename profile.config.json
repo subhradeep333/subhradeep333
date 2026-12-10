@@ -48,6 +48,16 @@
     },
     {
       "index": "02",
+      "name": "ecommerce-website",
+      "description": "Public work in motion.",
+      "language": "JavaScript",
+      "languageColor": "#f1e05a",
+      "stars": 1,
+      "date": "Jun 2025",
+      "isHero": false
+    },
+    {
+      "index": "03",
       "name": "Autonomous-User-Responsive-Robotic-Assistant",
       "description": "Public work in motion.",
       "language": "Python",
@@ -57,23 +67,13 @@
       "isHero": false
     },
     {
-      "index": "03",
+      "index": "04",
       "name": "LibraryManagementSystem",
       "description": "Public work in motion.",
       "language": "Java",
       "languageColor": "#d9822b",
       "stars": 0,
       "date": "Feb 2026",
-      "isHero": false
-    },
-    {
-      "index": "04",
-      "name": "Metasphere-2026",
-      "description": "Metasphere 2026 conference website",
-      "language": "TypeScript",
-      "languageColor": "#3178c6",
-      "stars": 1,
-      "date": "Dec 2026",
       "isHero": false
     }
   ],
